@@ -54,6 +54,26 @@ variables.people.HannesCoulembier.email = {
     email:"hannes.coulembier@best-eu.org"
 }
 
+variables.people.IlyoHauttekeete = {};
+variables.people.IlyoHauttekeete.name = {
+    type:"text",
+    text:"Ilyo Hauttekeete"
+}
+variables.people.IlyoHauttekeete.email = {
+    type:"email",
+    email:"ilyo.hauttekeete@best-eu.org"
+}
+
+variables.people.JaroSurgeon = {};
+variables.people.JaroSurgeon.name = {
+    type:"text",
+    text:"Jaro Surgeon"
+}
+variables.people.JaroSurgeon.email = {
+    type:"email",
+    email:"jaro.surgeon@best-eu.org"
+}
+
 variables.people.JasperVanderLinde = {};
 variables.people.JasperVanderLinde.name = {
     type:"text",
@@ -144,7 +164,6 @@ variables.people.SeppeMeillander.email = {
     email:"seppe.meillander@best-eu.org"
 }
 
-
 variables.people.SienDiels = {};
 variables.people.SienDiels.name = {
     type:"text",
@@ -155,14 +174,26 @@ variables.people.SienDiels.email = {
     email:"sien.diels@best-eu.org"
 }
 
+variables.people.WardDelbarre = {};
+variables.people.WardDelbarre.name = {
+    type:"text",
+    text:"Ward Delbarre"
+}
+variables.people.WardDelbarre.email = {
+    type:"email",
+    email:"ward.delbarre@best-eu.org"
+}
+
 
 
 variables.position = {};
-variables.position.President = variables.people.JitseDecoodt;
-variables.position.Secretary = variables.people.ClaraBaetens;
-variables.position.VPHR = variables.people.EmmanuelObiringa;
-variables.position.TreasurerVPER = variables.people.HannesCoulembier;
-variables.position.VPPR = variables.people.CharlotteVandewalle;
+variables.position.President = variables.people.HannesCoulembier;
+variables.position.Secretary = variables.people.JaroSurgeon;
+variables.position.VPHR = null;
+variables.position.TreasurerVPER = variables.people.IlyoHauttekeete;
+variables.position.VPPR = variables.people.LotteDHoker;
+variables.position.VPFR = variables.people.WardDelbarre;
+
 variables.position.ITresponsible = variables.people.HannesCoulembier;
 
 
