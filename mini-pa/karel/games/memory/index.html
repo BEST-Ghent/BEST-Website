@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="fouc-barrier">
+
+<head class="templates-head">
+    <title>BEST Ghent</title>
+	<script src="/static/scripts/templates.js" type="module" async="false"></script>
+    <link rel="stylesheet" type="text/css" href="memory.css">
+
+	<!-- This page loads stylesheets with javascript, causing FOUC's. To prevent this, we add this FOUC barrier (which should also be added as a class in the <html> tag).
+		When the templates system is finished, it will automatically remove the barrier, making the browser render the page. -->
+	<style type="text/css">.fouc-barrier { display: none; }</style>
+</head>
+
+<body class="style-orange">
+
+    <!-- Introduction -->
+    <section class="hero sec-img" style="background-image: url('/static/media/pages/courses/courses.jpg');">
+        <div class="overlay-orange">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h1>Memory</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome -->
+    <main id="game">
+    </main>
+    
+    <section class="templates-copyright"></section>
+
+    <div class="templates-nav-main" data-nav-desc="mini-pa-main"></div>
+
+	<!-- Placeholder for javascript imports (imported using the templates.js file) -->
+	<div class="templates-scripts"></div>
+
+	<script src="/static/scripts/random.js"></script>
+	<script>
+        const game = document.getElementById("game");
+
+        const emoji_locations = [
+            "/static/media/general/emojis/1braincellKarel.png",
+            "/static/media/general/emojis/67Karel.png",
+            "/static/media/general/emojis/alcoholKarel.png",
+            "/static/media/general/emojis/Bonker.png",
+            "/static/media/general/emojis/brainsmoll.png",
+            "/static/media/general/emojis/brrrrKarel.png",
+            "/static/media/general/emojis/CannibalKarel.png",
+            "/static/media/general/emojis/CannotSpellKarel.png",
+            "/static/media/general/emojis/ChickenKarel.png",
+            "/static/media/general/emojis/CUCUMBA.png",
+            "/static/media/general/emojis/DeathKarel.png",
+            "/static/media/general/emojis/DecapitatedKarel.png",
+            "/static/media/general/emojis/errorKarel.png",
+            "/static/media/general/emojis/floof.png",
+            "/static/media/general/emojis/GoldenShowerKarel.png",
+            "/static/media/general/emojis/HelloGoodbyeKarel.png",
+            "/static/media/general/emojis/Kairelines.png",
+            "/static/media/general/emojis/KarelChicken.png",
+            "/static/media/general/emojis/Karelcool.png",
+            "/static/media/general/emojis/Kareldraw.png",
+            "/static/media/general/emojis/karelfire.png",
+            "/static/media/general/emojis/KarelWantsYou.png",
+            "/static/media/general/emojis/LaptopKarel2.png",
+            "/static/media/general/emojis/pregnant_karel.png",
+            "/static/media/general/emojis/Ractor.png",
+            "/static/media/general/emojis/SAD KAREL.png",
+            "/static/media/general/emojis/ScreamingExternallyKarel.png",
+            "/static/media/general/emojis/ScreamingInternallyKarel.png",
+            "/static/media/general/emojis/SleepyKarel.png",
+            "/static/media/general/emojis/smartKarel.png",
+            "/static/media/general/emojis/Suprised_Karel.png",
+            "/static/media/general/emojis/temp.py",
+            "/static/media/general/emojis/TinfoilKarel.png",
+            "/static/media/general/emojis/TwerkingKarel.png",
+            "/static/media/general/emojis/UNOKarel.png",
+            "/static/media/general/emojis/VictoryKarel.png",
+            "/static/media/general/emojis/VivalaKarel.png",
+        ];
+
+        function shuffle(array, randomInt) {
+            const result = [...array];
+
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = randomInt(0, i);
+
+                [result[i], result[j]] = [result[j], result[i]];
+            }
+
+            return result;
+        }
+
+        async function flipReveal(tile, loc) {
+            return new Promise((resolve)=> {
+                tile.animate([
+                    { transform: "rotateY(0deg)" },
+                    { transform: "rotateY(90deg)" }
+                ], {
+                    duration: 250,
+                    easing: "ease-out"
+                }).onfinish = () => {
+                    tile.style.backgroundImage = `url("${loc}")`;
+                    tile.style.backgroundColor = "#00000000";
+                    tile.animate([
+                        { transform: "rotateY(90deg)" },
+                        { transform: "rotateY(0deg)" }
+                    ], {
+                        duration: 250,
+                        easing: "ease-out"
+                    }).onfinish = () => {
+                        tile.style.transform = "rotateY(0deg)";
+                        resolve();
+                    };
+                };
+            });
+        }
+        
+        async function flipCover(tile) {
+            return new Promise((resolve)=> {
+                tile.animate([
+                    { transform: "rotateY(0deg)" },
+                    { transform: "rotateY(90deg)" }
+                ], {
+                    duration: 250,
+                    easing: "ease-out"
+                }).onfinish = () => {
+                    tile.style.backgroundImage = "none";
+                    tile.style.backgroundColor = "gray";
+                    tile.animate([
+                        { transform: "rotateY(90deg)" },
+                        { transform: "rotateY(0deg)" }
+                    ], {
+                        duration: 250,
+                        easing: "ease-out"
+                    }).onfinish = () => {
+                        tile.style.transform = "rotateY(0deg)";
+                        resolve();
+                    };
+                };
+            });
+        }
+
+
+        function start_seeded_game(seed) {
+            location.href = "#"+seed;
+            const rng = new RNG(seed);
+
+
+            const permutation = shuffle(emoji_locations.concat(emoji_locations), rng.int);
+
+            let firstTile = null;
+            let secondTile = null;
+
+            for (let loc of permutation) {
+                const hasher = new RNG(loc);
+                const tileId = hasher.str(16);
+                const tile = document.createElement("button");
+                tile.id = tileId;
+                tile.classList.add("tile");
+
+                flipCover(tile);
+
+                tile.onclick = async () => {
+                    if (firstTile == null) {
+                        firstTile = tile;
+                        await flipReveal(tile, loc);
+                    }
+                    else if (tile == firstTile) {
+                        firstTile = null;
+                        await flipCover(tile);
+                    }
+                    else if (secondTile == null && tile != firstTile) {
+                        secondTile = tile;
+                        await flipReveal(tile, loc);
+                        if (firstTile.id == secondTile.id) {
+                            firstTile.onclick = null;
+                            secondTile.onclick = null;
+                            firstTile = null;
+                            secondTile = null;
+                        }
+                        else {
+                            await Promise.all([flipCover(firstTile), flipCover(secondTile)]);
+                            firstTile = null;
+                            secondTile = null;
+                        }
+                    }
+                }
+                game.appendChild(tile);
+            }
+        }
+
+        function start_random_game() {
+            const rng = new RNG((new Date()).toJSON());
+            start_seeded_game(rng.str(16));
+        }
+
+        function getAnchor() {
+            let urlParts = document.URL.split('#');
+            return (urlParts.length > 1) ? urlParts[1] : null;
+        }
+
+        if (!getAnchor()) start_random_game();
+        else start_seeded_game(getAnchor());
+    </script>
+</body>
+
+</html>

@@ -36,6 +36,10 @@ class RNG {
         this.seed = seed;
         const decomposition = cyrb128(seed);
         this.rand = sfc32(decomposition[0], decomposition[1], decomposition[2], decomposition[3]);
+        
+        this.float = this.float.bind(this);
+        this.int = this.int.bind(this);
+        this.str = this.str.bind(this);
     }
     float(a, b) {
         const interval = b-a;

@@ -1,0 +1,19 @@
+#game {
+    display: grid;
+    grid-template-columns: repeat(11, auto);
+    gap: 5px;
+    width: fit-content;
+    align-self: center;
+    padding: 5px;
+}
+
+.tile {
+    background-size: cover;
+    background-position: center;
+    width: 80px;
+    height: 80px;
+    transform-style: preserve-3d;
+    margin: 0;
+    padding: 0;
+    border-radius: 5;
+}
