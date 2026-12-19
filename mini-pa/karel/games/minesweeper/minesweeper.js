@@ -33,7 +33,7 @@ let img_7_tile = await loadImage("7_tile.png");
 let img_8_tile = await loadImage("8_tile.png");
 let img_covered_tile = await loadImage("covered_tile.png");
 let img_flag_tile = await loadImage("flag_tile.png");
-let img_bomb_tile = await loadImage("bomb_tile.png");
+let img_bomb_tile = await loadImage("/static/media/general/emojis/Ractor.png");
 
 let bombs = [];
 let field = [];
