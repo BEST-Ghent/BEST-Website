@@ -171,4 +171,5 @@
         background-color: var(--color-correct);
         color: var(--key-evaluated-text-color);
     }
+    transform-style: preserve-3d;
 }

@@ -32,46 +32,46 @@
         <div id="board-container">
             <div id="board">
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
                 <div class="board-row">
-                    <div style="animation-delay: 000ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 100ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 200ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 300ms;"><div class="tile" data-state="empty"></div></div>
-                    <div style="animation-delay: 400ms;"><div class="tile" data-state="empty"></div></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
+                    <div class="tile" data-state="empty"></div>
                 </div>
             </div>
         </div>
@@ -103,7 +103,7 @@
 
         function unveilRow(guess) {
             const starting_set = word.split('');
-            const guess_set = Array.prototype.map.call(guess,e=>e.children[0]);
+            const guess_set = Array.prototype.map.call(guess,e=>e);
 
             // Check for correct letters
             for (let i = 0; i<5; i++) {
@@ -137,6 +137,37 @@
                     tile.dataset.state = "absent";
                 }
             }
+
+            for (let i = 0; i < 5; i++) {
+                const tile = guess[i];
+
+                const state = tile.dataset.state;
+
+                tile.dataset.state = "tbd";
+
+                const animation = tile.animate([
+                    { transform: "rotateX(0deg)" },
+                    { transform: "rotateX(90deg)" }
+                ], {
+                    duration: 250,
+                    delay: i * 100,
+                    easing: "ease-in",
+                });
+
+                animation.onfinish = () => {
+                    tile.dataset.state = state;
+
+                    tile.animate([
+                        { transform: "rotateX(90deg)" },
+                        { transform: "rotateX(0deg)" }
+                    ], {
+                        duration: 250,
+                        easing: "ease-out"
+                    }).onfinish = () => {
+                        tile.style.transform = "rotateX(0deg)";
+                    };
+                };
+            }
         }
 
         let gameOver = false;
@@ -148,7 +179,7 @@
 
             if (event.key == "Backspace") {
                 if (cursor > 0) {
-                    const tile = rows[row].children[cursor - 1].children[0];
+                    const tile = rows[row].children[cursor - 1];
                     tile.innerHTML = "";
                     tile.dataset.state = "empty";
                     cursor--;
@@ -157,7 +188,7 @@
             if (event.key == "Enter") {
                 if (cursor == 5) {
                     guess = rows[row].children;
-                    guess_string = Array.prototype.map.call(guess,e=>e.children[0].innerHTML).join('');
+                    guess_string = Array.prototype.map.call(guess,e=>e.innerHTML).join('');
                     if (acceptedWords.includes(guess_string)) {
                         unveilRow(guess);
                         if (guess_string == word) {
@@ -173,7 +204,7 @@
             }
             if (isLetter(event.key)) {
                 if (cursor < 5) {
-                    const tile = rows[row].children[cursor].children[0];
+                    const tile = rows[row].children[cursor];
                     tile.innerHTML = event.key.toLowerCase();
                     tile.dataset.state = "tbd";
                     cursor++;
