@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap');
+
+:root {
+    --game-max-width: 500px;
+
+    --color-tone-1: var(--black);
+    --color-tone-2: var(--gray-18);
+    --color-tone-3: var(--gray-19);
+    --color-tone-4: var(--gray-13);
+    --color-tone-5: var(--gray-20);
+    --color-tone-6: var(--gray-21);
+    --color-tone-7: var(--white);
+    --color-tone-8: var(--newsGray-100);
+    --color-tone-9: var(--newsGray-10);
+    --color-tone-10: var(--black);
+    --color-tone-11: var(--gray-18);
+    --color-tone-12: var(--newsGray-85);
+    --color-tone-13: var(--gray-6);
+    --color-tone-14: var(--gray-12);
+
+    --color-present: var(--yellow-3);
+    --color-correct: var(--green);
+    --color-absent: var(--color-tone-2);
+    --tile-text-color: var(--color-tone-7);
+    --key-text-color: var(--color-tone-1);
+    --key-evaluated-text-color: var(--color-tone-7);
+    --key-bg: var(--color-tone-4);
+    --key-bg-present: var(--color-present);
+    --key-bg-correct: var(--color-correct);
+    --key-bg-absent: var(--color-absent);
+    --key-evaluated-text-color: var(--color-tone-7);
+    --key-evaluated-text-color-absent: var(--white);
+    --modal-content-bg: var(--color-tone-7);
+    --outline-focus: var(--outlineBlue);
+    --color-correct-high-contrast: var(--wordle-high-contrast-green);
+
+    --green: #6aaa64;
+    --green-4: #538d4e;
+    --green-5: #267c30;
+    --beta-blue: #4f85e5;
+    --wordle-high-contrast-green: #58a351;
+    --wordleGray: #d3d6da;
+    --strandsGreen: #c0ddd9;
+    --spellingBeeYellow: #f7da21;
+    --miniCrosswordBlue: #95befa;
+    --crossplay-grey: #c8d8f5;
+    --connectionsPeriwinkle: #b4a8ff;
+    --sudoku-orange: #fb9b00;
+    --tiles-green: #b5e352;
+    --dailyCrosswordBlue: #6493e6;
+    --yellow-3: #c9b458;
+    --yellow-4: #b59f3b;
+    --newsGray-10: #dfdfdf;
+    --newsGray-100: #121212;
+    --newsGray-85: #363636;
+    --gray-3: #ccc;
+    --gray-4: #dcdcdc;
+    --gray-6: #f4f4f4;
+    --gray-12: #ebebeb;
+    --gray-13: #d3d6da;
+    --gray-18: #787c7e;
+    --gray-19: #878a8c;
+    --gray-20: #edeff1;
+    --gray-21: #f6f7f8;
+    --gray-22: #e3e3e1;
+    --gray-23: #a6a6a6;
+    --gray-24: #818384;
+    --gray-25: #565758;
+    --gray-26: #3a3a3c;
+    --gray-27: #424242;
+    --gray-28: #59595a;
+    --gray-29: #afafaf;
+    --gray-31: #2a2a2a;
+    --black: #000;
+    --white: #fff;
+    --newsDarkContentPrimary: #f8f8f8;
+    --wordleBlack: #212121;
+    --wordleBlack-2: #272729;
+    --wordleBlack-3: #1a1a1b;
+    --wordleBlack-4: #121213;
+    --wordleBlack-5: #2f2f31;
+    --linkBlue: #346eb7;
+    --linkDarkBlue: #6ba1dd;
+    --orange: #f5793a;
+    --blue: #85c0f9;
+    --outlineBlue: #2873dc;
+    --svg-arrow-fill: var(--white);
+    --svg-arrow-stroke: var(--black);
+    --svg-arrow-fill-hover: var(--black);
+    --svg-arrow-stroke-hover: var(--white);
+}
+
+#game {
+    width: 100%;
+    max-width: var(--game-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+#board {
+    width: 350px;
+    height: 420px;
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    grid-gap: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    min-width: min(250px,100vw);
+}
+
+.board-row {
+    grid-template-columns: repeat(5, 1fr);
+    display: grid;
+    grid-gap: 5px;
+}
+
+.tile {
+    font-family: "Libre Franklin", sans-serif;
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: bold;
+    vertical-align: middle;
+    box-sizing: border-box;
+    color: var(--tile-text-color);
+    text-transform: uppercase;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+
+    &::before {
+        content: "";
+        display: inline-block;
+        padding-bottom: 100%;
+    }
+
+    &[data-state="empty"] {
+        border: 2px solid var(--color-tone-4);
+    }
+
+    &[data-state="tbd"] {
+        background-color: var(--color-tone-7);
+        border: 2px solid var(--color-tone-3);
+        color: var(--color-tone-1);
+    }
+
+    &[data-state="present"] {
+        background-color: var(--color-present);
+        color: var(--key-evaluated-text-color);
+    }
+
+    &[data-state="absent"] {
+        background-color: var(--color-absent);
+        color: var(--key-evaluated-text-color-absent);
+    }
+
+    &[data-state="correct"] {
+        background-color: var(--color-correct);
+        color: var(--key-evaluated-text-color);
+    }
+}
