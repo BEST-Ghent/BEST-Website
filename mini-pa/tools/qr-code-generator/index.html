@@ -70,7 +70,10 @@
                 <div class="col-sm-6 text-center" style="overflow: hidden;">
                     <img id="QRdisplay" width="100%">
                     <div id="qrcode" style="display:none;"></div>
-                    <a id="download" class="btn btn-blue">Download</a>
+                    <label for="download-filename">Filename: </label>
+                    <input type="text" id="download-filename" value="qrcode" style="field-sizing: content; max-width: 80%;">.png
+                    <br>
+                    <a class="btn btn-blue" id="download-button">Download</a>
                 </div>
             </div>
         </div>
@@ -241,12 +244,15 @@
                     var logo = new Image();
                     logo.onload = () => {
                         ctx.drawImage(logo, offset,offset, logo_size, logo_size);
-                        var downloadButton = document.getElementById("download");
+                        var downloadButton = document.getElementById("download-button");
+                        var downloadFilename = document.getElementById("download-filename");
                         var display = document.getElementById("QRdisplay");
                         img = canvas.toDataURL("image/png");
-                        downloadButton.href = img;
                         display.src = img;
-                        downloadButton.download = "qrcode.png";
+                        downloadButton.onclick = () => {
+                            downloadButton.href = img;
+                            downloadButton.download = downloadFilename.value;
+                        }
                     }
                     logo.src = logo_src;
                 }

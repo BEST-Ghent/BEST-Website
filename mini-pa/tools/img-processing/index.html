@@ -81,6 +81,10 @@
                         <option>Sapia</option>
                         <option>Invert</option>
                     </select>
+                    <hr>
+                    <label for="download-filename">Filename: </label>
+                    <input type="text" id="download-filename" value="img" style="field-sizing: content; max-width: 80%;">.png
+                    <br>
                     <a class="btn btn-orange" id="download-button">Download</a>
                 </div>
                 <div class="col-sm-5 text-center">
@@ -137,6 +141,7 @@
         const finalImg = document.getElementById("final-img");
         const canvas = document.getElementById("canvas");
         const downloadButton = document.getElementById("download-button");
+        const downloadFilename = document.getElementById("download-filename");
         function uploadFile(file) {
             const fr = new FileReader();
             fr.onload = () => {
@@ -368,8 +373,10 @@
                 shader();
                 let finalImgURL = canvas.toDataURL("image/png");
                 finalImg.src = finalImgURL;
-                downloadButton.href = finalImgURL;
-                downloadButton.download = "img.png"
+                downloadButton.onclick = () => {
+                    downloadButton.href = finalImgURL;
+                    downloadButton.download = downloadFilename.value;
+                };
             });
             img.src = originalImg.src;
 
