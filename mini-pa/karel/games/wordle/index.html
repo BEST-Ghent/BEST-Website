@@ -96,7 +96,7 @@
         const word = "karel";
 
         let acceptedWords = [];
-        fetch("accepted_words.txt").then(x => x.text()).then(x => acceptedWords = x.split("\r\n"));
+        fetch("accepted_words.txt").then(x => x.text()).then(x => acceptedWords = x.split(/\r?\n/));
 
         var cursor = 0;
         var row = 0;
