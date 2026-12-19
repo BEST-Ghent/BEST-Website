@@ -53,15 +53,19 @@
                             <option value="#ffffff">White</option>
                         </select>
                         <br>
-                        <label>Logo?</label>
-                        <input id="logo" type="checkbox" oninput="genQR()" checked>
-                        <br>
-                        <label>Karel?</label>
-                        <input id="logo_karel" type="checkbox" oninput="genQR()" checked>
-                        <br>
                         <label>QR size (px/square)</label><br>
                         <input id="qr_size" type="number" oninput="genQR()" value="16" min="1"><br>
                         QR code dimensions will be <span class="qr_size">16</span>x<span class="qr_size">16</span>px
+                        <hr>
+                        <label>Logo</label>
+                        <select id="logo-type" oninput="genQR()">
+                            <option value="none" selected>None</option>
+                            <option value="best">BEST Logo</option>
+                            <option value="karel">Karel</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                        <input id="logo-file" type="file" accept="image/*" oninput="genQR()" style="display: block; margin: 5px auto; border">
+                
                         <br>
                         <label>Logo size (#of squares)</label><br>
                         <input id="logo_size" type="number" oninput="genQR()" value="7" step="2" min="1">
@@ -93,7 +97,34 @@
             genQR();
         }
 
-        function genQR() {
+        async function getLogoSrc() {
+            var value = document.getElementById("logo-type").value;
+            var logoFile = document.getElementById("logo-file");
+            if (value != "custom") logoFile.style.display = "none";
+            else logoFile.style.display = "";
+
+            if (value == "none") return null;
+            if (value == "best") return "BEST.png";
+            if (value == "karel") return "KAREL.png";
+            if (value == "custom") {
+                return new Promise((resolve, reject) => {
+
+                    const reader = new FileReader();
+                    const file = logoFile.files[0];
+                    reader.addEventListener("load", () => {
+                        resolve(reader.result);
+                    });
+                    reader.addEventListener("error", () => {
+                        resolve(null);
+                    });
+
+                    if (file) reader.readAsDataURL(file);
+                    else resolve(null);
+                })
+            }
+        }
+
+        async function genQR() {
             var domel = document.getElementById("qrcode");
             domel.childNodes.forEach(child => {
                 domel.removeChild(child);
@@ -104,8 +135,7 @@
             var colorDark = document.getElementById("color").value;
             var colorLight = "white"
             var qr_size = document.getElementById("qr_size").value;
-            var do_logo = document.getElementById("logo").checked;
-            var logo_src = document.getElementById("logo_karel").checked?"KAREL.png":"BEST.png";
+            var logo_src = await getLogoSrc();
 
             var qr = new QRCode(domel, {
                 // ====== Basic
@@ -231,7 +261,7 @@
                 var side = ((moduleCount - logo_size) / 2)*pixel_per_module;
                 logo_size = qr_size - 2*side;
 
-                if (do_logo) {
+                if (logo_src) {
                     var ctx = canvas.getContext('2d');
                     var offset = qr_size/2-logo_size/2;
                     if (transparent_bg) {
@@ -257,12 +287,15 @@
                     logo.src = logo_src;
                 }
                 else {
-                    var downloadButton = document.getElementById("download");
+                    var downloadButton = document.getElementById("download-button");
+                    var downloadFilename = document.getElementById("download-filename");
                     var display = document.getElementById("QRdisplay");
                     img = canvas.toDataURL("image/png");
-                    downloadButton.href = img;
                     display.src = img;
-                    downloadButton.download = "qrcode.png";
+                    downloadButton.onclick = () => {
+                        downloadButton.href = img;
+                        downloadButton.download = downloadFilename.value;
+                    }
                 }
             }
         }
