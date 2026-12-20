@@ -2,6 +2,7 @@
 
 :root {
     --game-max-width: 500px;
+    --keyboard-height: 200px;
 
     --color-tone-1: var(--black);
     --color-tone-2: var(--gray-18);
@@ -88,6 +89,46 @@
     --svg-arrow-stroke: var(--black);
     --svg-arrow-fill-hover: var(--black);
     --svg-arrow-stroke-hover: var(--white);
+
+    --spacing-0-5: 4px;
+    --spacing-1: 8px;
+    --spacing-1-5: 12px;
+    --spacing-2: 16px;
+    --spacing-2-5: 20px;
+    --spacing-3: 24px;
+    --spacing-4: 32px;
+    --spacing-5: 40px;
+    --spacing-6: 48px;
+    --spacing-7: 56px;
+    --spacing-8: 64px;
+    --spacing-9: 72px;
+    --spacing-10: 80px;
+    --horizontal-spacing-0-5: 4px;
+    --horizontal-spacing-1: 8px;
+    --horizontal-spacing-1-5: 12px;
+    --horizontal-spacing-2: 16px;
+    --horizontal-spacing-2-5: 20px;
+    --horizontal-spacing-3: 24px;
+    --horizontal-spacing-4: 32px;
+    --horizontal-spacing-5: 40px;
+    --horizontal-spacing-6: 48px;
+    --horizontal-spacing-7: 56px;
+    --horizontal-spacing-8: 64px;
+    --horizontal-spacing-9: 72px;
+    --horizontal-spacing-10: 80px;
+    --vertical-spacing-0-5: 4px;
+    --vertical-spacing-1: 8px;
+    --vertical-spacing-1-5: 12px;
+    --vertical-spacing-2: 16px;
+    --vertical-spacing-2-5: 20px;
+    --vertical-spacing-3: 24px;
+    --vertical-spacing-4: 32px;
+    --vertical-spacing-5: 40px;
+    --vertical-spacing-6: 48px;
+    --vertical-spacing-7: 56px;
+    --vertical-spacing-8: 64px;
+    --vertical-spacing-9: 72px;
+    --vertical-spacing-10: 80px;
 }
 
 #game {
@@ -171,5 +212,85 @@
         background-color: var(--color-correct);
         color: var(--key-evaluated-text-color);
     }
+
+    &[data-animation="pop"] {
+        animation-name: PopIn;
+        animation-duration: 100ms;
+    }
     transform-style: preserve-3d;
+}
+
+
+#keyboard {
+    height: var(--keyboard-height);
+    margin: 0 var(--horizontal-spacing-1);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+.keyboard-row {
+    display: flex;
+    width: 100%;
+    margin: 0 auto var(--vertical-spacing-1);
+    touch-action: manipulation;
+}
+
+.keyboard-key {
+    font-family: "Libre Franklin", sans-serif;
+    font-size: 1.25em;
+    font-weight: bold;
+    border: 0;
+    padding: 0;
+    margin: 0 calc(var(--horizontal-spacing-0-5)*1.5) 0 0;
+    height: 58px;
+    border-radius: 4px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    background-color: var(--key-bg);
+    color: var(--key-text-color);
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+
+    &[data-state="present"] {
+        background-color: var(--key-bg-present);
+        color: var(--key-evaluated-text-color);
+    }
+
+    &[data-state="correct"] {
+        background-color: var(--key-bg-correct);
+        color: var(--key-evaluated-text-color);
+    }
+
+    &[data-state="absent"] {
+        background-color: var(--key-bg-absent);
+        color: var(--key-evaluated-text-color-absent);
+    }
+}
+
+.keyboard-one-and-a-half {
+    flex: 1.5;
+    font-size: 12px;
+}
+
+.keyboard-spacer {
+    flex: .5;
+}
+
+
+@keyframes PopIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
 }

@@ -76,7 +76,42 @@
             </div>
         </div>
         <div id="keyboard">
-            keyboard here soon :)
+            <div class="keyboard-row">
+                <button class="keyboard-key" onclick="onKeyDown('q')">q</button>
+                <button class="keyboard-key" onclick="onKeyDown('w')">w</button>
+                <button class="keyboard-key" onclick="onKeyDown('e')">e</button>
+                <button class="keyboard-key" onclick="onKeyDown('r')">r</button>
+                <button class="keyboard-key" onclick="onKeyDown('t')">t</button>
+                <button class="keyboard-key" onclick="onKeyDown('y')">y</button>
+                <button class="keyboard-key" onclick="onKeyDown('u')">u</button>
+                <button class="keyboard-key" onclick="onKeyDown('i')">i</button>
+                <button class="keyboard-key" onclick="onKeyDown('o')">o</button>
+                <button class="keyboard-key" onclick="onKeyDown('p')">p</button>
+            </div>
+            <div class="keyboard-row">
+                <div class="keyboard-spacer"></div>
+                <button class="keyboard-key" onclick="onKeyDown('a')">a</button>
+                <button class="keyboard-key" onclick="onKeyDown('s')">s</button>
+                <button class="keyboard-key" onclick="onKeyDown('d')">d</button>
+                <button class="keyboard-key" onclick="onKeyDown('f')">f</button>
+                <button class="keyboard-key" onclick="onKeyDown('g')">g</button>
+                <button class="keyboard-key" onclick="onKeyDown('h')">h</button>
+                <button class="keyboard-key" onclick="onKeyDown('j')">j</button>
+                <button class="keyboard-key" onclick="onKeyDown('k')">k</button>
+                <button class="keyboard-key" onclick="onKeyDown('l')">l</button>
+                <div class="keyboard-spacer"></div>
+            </div>
+            <div class="keyboard-row">
+                <button class="keyboard-key keyboard-one-and-a-half" onclick="onKeyDown('Enter')">enter</button>
+                <button class="keyboard-key" onclick="onKeyDown('z')">z</button>
+                <button class="keyboard-key" onclick="onKeyDown('x')">x</button>
+                <button class="keyboard-key" onclick="onKeyDown('c')">c</button>
+                <button class="keyboard-key" onclick="onKeyDown('v')">v</button>
+                <button class="keyboard-key" onclick="onKeyDown('b')">b</button>
+                <button class="keyboard-key" onclick="onKeyDown('n')">n</button>
+                <button class="keyboard-key" onclick="onKeyDown('m')">m</button>
+                <button class="keyboard-key keyboard-one-and-a-half" onclick="onKeyDown('Backspace')"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" class="game-icon" data-testid="icon-backspace"><path fill="var(--color-tone-1)" d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H7.07L2.4 12l4.66-7H22v14zm-11.59-2L14 13.41 17.59 17 19 15.59 15.41 12 19 8.41 17.59 7 14 10.59 10.41 7 9 8.41 12.59 12 9 15.59z"></path></svg></button>
+            </div>
         </div>
     </main>
     
@@ -100,14 +135,38 @@
         var cursor = 0;
         var row = 0;
 
+        function updateKeyboard(correct, present, absent) {
+            const keys = document.getElementsByClassName("keyboard-key");
+            for (let letter of correct) {
+                Array.prototype.map.call(keys, key => {
+                    if (key.innerHTML == letter) key.dataset.state = "correct"
+                })
+            }
+            for (let letter of present) {
+                Array.prototype.map.call(keys, key => {
+                    if (key.innerHTML == letter) key.dataset.state = "present"
+                })
+            }
+            for (let letter of absent) {
+                Array.prototype.map.call(keys, key => {
+                    if (key.innerHTML == letter) key.dataset.state = "absent"
+                })
+            }
+        }
+
         function unveilRow(guess) {
             const starting_set = word.split('');
             const guess_set = Array.prototype.map.call(guess,e=>e);
+
+            const correct_set = [];
+            const present_set = [];
+            const absent_set = [];
 
             // Check for correct letters
             for (let i = 0; i<5; i++) {
                 if (guess_set[i].innerHTML == starting_set[i]) {
                     guess_set[i].dataset.state = "correct";
+                    correct_set.push(starting_set[i]);
                     starting_set[i] = undefined;
                     guess_set[i] = undefined;
                 }
@@ -120,6 +179,7 @@
                     
                     if (firstOccurence) {
                         firstOccurence.dataset.state = "present";
+                        present_set.push(letter);
 
                         let index = starting_set.indexOf(letter);
                         starting_set[index] = undefined;
@@ -134,6 +194,7 @@
             for (let tile of guess_set) {
                 if (tile) {
                     tile.dataset.state = "absent";
+                    absent_set.push(tile.innerHTML);
                 }
             }
 
@@ -164,27 +225,29 @@
                         easing: "ease-out"
                     }).onfinish = () => {
                         tile.style.transform = "rotateX(0deg)";
+                        if (i==4) updateKeyboard(correct_set, present_set, absent_set);
                     };
                 };
             }
         }
 
         let gameOver = false;
-        document.addEventListener("keydown", event=>{
+        function onKeyDown(key) {
             if (gameOver) return;
             
             const board = document.getElementById("board");
             const rows = board.children;
 
-            if (event.key == "Backspace") {
+            if (key == "Backspace") {
                 if (cursor > 0) {
                     const tile = rows[row].children[cursor - 1];
                     tile.innerHTML = "";
                     tile.dataset.state = "empty";
+                    tile.dataset.animation = "";
                     cursor--;
                 }
             }
-            if (event.key == "Enter") {
+            if (key == "Enter") {
                 if (cursor == 5) {
                     guess = rows[row].children;
                     guess_string = Array.prototype.map.call(guess,e=>e.innerHTML).join('');
@@ -201,15 +264,17 @@
                     }
                 }
             }
-            if (isLetter(event.key)) {
+            if (isLetter(key)) {
                 if (cursor < 5) {
                     const tile = rows[row].children[cursor];
-                    tile.innerHTML = event.key.toLowerCase();
+                    tile.innerHTML = key.toLowerCase();
                     tile.dataset.state = "tbd";
+                    tile.dataset.animation = "pop";
                     cursor++;
                 }
             }
-        });
+        }
+        document.addEventListener("keydown", event=>onKeyDown(event.key));
     </script>
 </body>
 
