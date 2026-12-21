@@ -97,6 +97,7 @@ class Pipe {
 }
 
 let pipes = [];
+let score = 0;
 
 let booted = false;
 export function start_game(canvasDOM, start_hash) {
@@ -112,6 +113,7 @@ export function start_game(canvasDOM, start_hash) {
     karel_sprite.y = canvas_size.height/2-20;
     karel_vel = 0;
     karel_sprite.flipy = false;
+    score = 0;
 
     canvas.width = canvas_size.width;
     canvas.height = canvas_size.height;
@@ -136,7 +138,13 @@ function onUpdate() {
             for (let pipe of pipes) {
                 pipe.update();
             }
-            pipes = pipes.filter(pipe=>!pipe.is_dead());
+            pipes = pipes.filter(pipe=>{
+                if (!pipe.is_dead()) {
+                    return true;
+                }
+                score++;
+                return false;
+            });
         }
     }
     for (let pipe of pipes) {
@@ -172,5 +180,8 @@ function draw() {
     for (let pipe of pipes) {
         pipe.draw();
     }
+    ctx.fillStyle = "#000000";
+    ctx.font = "50px Arial";
+    ctx.fillText(score,10,50);
     karel_sprite.draw();
 }
