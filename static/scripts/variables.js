@@ -4,6 +4,16 @@ let variables = {};
 
 variables.people = {};
 
+variables.people.NOBODY = {};
+variables.people.NOBODY.name = {
+    type:"text",
+    text:"No one"
+}
+variables.people.NOBODY.email = {
+    type:"email",
+    email:"no.email.available@best-eu.org"
+}
+
 variables.people.AurelieScibetta = {};
 variables.people.AurelieScibetta.name = {
     type:"text",
@@ -189,9 +199,9 @@ variables.people.WardDelbarre.email = {
 variables.position = {};
 variables.position.President = variables.people.HannesCoulembier;
 variables.position.Secretary = variables.people.JaroSurgeon;
-variables.position.VPHR = null;
+variables.position.VPHR = variables.people.NOBODY;
 variables.position.TreasurerVPER = variables.people.IlyoHauttekeete;
-variables.position.VPPR = variables.people.LotteDHoker;
+variables.position.VPPR = variables.people.NOBODY;
 variables.position.VPFR = variables.people.WardDelbarre;
 
 variables.position.ITresponsible = variables.people.HannesCoulembier;
