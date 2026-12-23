@@ -218,15 +218,15 @@ function genNavLinks(element) {
 	else { // Displays an error message when there is no existing navigation description specified (or none at all)
 		links += `
 		<li style="background-color:var(--site-error-color);">
-			<a href="">
+			<a>
 				<span>Please specify a navigation description by setting the "data-nav-desc" attribute to the name of an existing navigation description.</span>
 			</a>
 		</li>
 		<li style="background-color:var(--site-error-color);">
-			<a href="">
+			<a href="/mini-pa/site-documentation/code/list/#navigation">
 				<span>For more info, read the documentation</span>
 			</a>
-		</li>`; // TODO: include correct documentation link
+		</li>`;
 	}
 	return links;
 }
