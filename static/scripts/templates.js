@@ -187,8 +187,10 @@ function loadedResourceCallback() {
 
 function genNavLinks(element) {
 
-	// TODO: maybe make a more sofisticated system to detect the current page (to set the active link correctly)
-	var currentPage = self.location.href.split('/').at(-2); // A url splits from "base/stuff/.../currentPage/" into ['base', 'stuff', ..., 'currentPage', '']
+	const currentPage = new URL(self.location.href).pathname // A url goes from "base/stuff/.../currentPage/" into currentPage
+		.split('/')
+		.filter(Boolean)
+		.at(-1);
 
 	let links = "";
 	let navDesc = navigationDescriptions[element.dataset.navDesc]
