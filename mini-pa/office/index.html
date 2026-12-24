@@ -55,7 +55,15 @@
 	<div class="templates-scripts"></div>
 
     <!-- Scripts to load google calendar events -->
-    <script src="/static/scripts/calendar-office.js"></script>
+    <script>
+        var numberOfEvents = 1;
+        var loadMoreIncrement = 5;
+        var silent_cutoff = false;
+        var hasAvailabilityIndicator = true;
+        var showEndTime = true;
+        var calendarId = "c2e915e68040e8203657764421f897becfb3412cc6736def8a13da222004ec9a@group.calendar.google.com";
+    </script>
+    <script src="/static/scripts/calendar.js"></script>
     <script src="https://apis.google.com/js/client.js?onload=handleClientLoad"></script>
 
 </body>

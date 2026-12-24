@@ -1,6 +1,12 @@
 var API_KEY = 'AIzaSyBmLSsecQmN5wKP2X7x78RfNnsTILc_ETE';
 // number of events to display at a time
-var numberOfEvents = 3;
+var numberOfEvents = numberOfEvents ?? 3;
+var loadMoreIncrement = loadMoreIncrement ?? 0;
+var silent_cutoff = silent_cutoff ?? true;
+var hasAvailabilityIndicator = hasAvailabilityIndicator ?? false;
+var showEndTime = showEndTime ?? false;
+var calendarId = calendarId ?? "";
+
 var calendar = {};
 
 function handleClientLoad() {
@@ -11,26 +17,49 @@ function handleClientLoad() {
 function getCalendar() {
     var timeMin = new Date().toISOString();
     gapi.client.calendar.events.list({
-        'calendarId': "7jfkdjs4s3mqru71uqq7ef0750@group.calendar.google.com",
+        'calendarId': calendarId,
         'singleEvents': 'true',
-        'timeMin': timeMin,
+        'timeMin': timeMin, // Gets all events that end after timeMin
         'fields': 'items(description,location,start,end,summary)',
         'orderBy': 'startTime'
     }).then(setCalendar, errorLoading);
 }
 
 function setCalendar(feed) {
+    calendar = feed;
     loadCalendar(feed);
 }
 
 function loadCalendar(feed) {
     events = feed.result.items;
-    var html = "<ul style='list-style: none; padding-left: 0;'>";
-    for (var i = 0; i < Math.min(events.length, numberOfEvents); i++) {
-        html += toHTML(events[i]);
+    var html = "<ul style='list-style: none; padding: 0;'>";
+    if (silent_cutoff) {
+        for (var i = 0; i < Math.min(events.length, numberOfEvents); i++) {
+            html += toHTML(events[i]);
+        }
+    } else {
+        for (var i = 0; i < numberOfEvents; i++) {
+            if (events[i]) {
+                html += toHTML(events[i]);
+            } else {
+                html += "<p><strong>No more upcoming events!</strong></p>";
+                break;
+            }
+        }
     }
     html += "</ul>"
     document.getElementById("calendarList").innerHTML = html;
+
+    if (hasAvailabilityIndicator) {
+        var current = new Date();
+        let start = getStartTime(events[0]);
+        if (start>current) {
+            document.getElementById("availability").innerHTML = `<p><strong>AVAILABLE</strong><br>Until: ${dateToTime(start)}</p>`;
+        }
+        else {
+            document.getElementById("availability").innerHTML = "<p><strong>UNAVAILABLE</strong></p>";
+        }
+    }
 }
 
 function dateToDay(date) {
@@ -68,7 +97,14 @@ function toHTML(event){
     var end = getEndTime(event);
     var html = "<li>";
     html += "<strong>" + event.summary + "</strong><br>";
-    html += "<p>" + (fullDay ? dateToDay(start) : dateToTime(start));
+    if (showEndTime) {
+        html += "<p>" + dateToDay(start);
+        if(!fullDay) {
+            html += "<br>" + dateToHour(start) + " - " + dateToHour(end);
+        }
+    } else {
+        html += "<p>" + (fullDay ? dateToDay(start) : dateToTime(start));
+    }
     if(event.location) {
         html += "<br>Location: " + event.location.split(',')[0];
     }
@@ -77,6 +113,11 @@ function toHTML(event){
     }
     html += "</p></li>";
     return html;
+}
+
+function loadMoreEvents() {
+    numberOfEvents += loadMoreIncrement;
+    loadCalendar(calendar);
 }
 
 function errorLoading() {
