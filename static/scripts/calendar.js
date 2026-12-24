@@ -52,8 +52,11 @@ function loadCalendar(feed) {
 
     if (hasAvailabilityIndicator) {
         var current = new Date();
-        let start = getStartTime(events[0]);
-        if (start>current) {
+        let start = events.length === 0 ? "Future" : getStartTime(events[0]);
+        if (start === "Future") {
+            document.getElementById("availability").innerHTML = "<p><strong>AVAILABLE</strong></p>";
+        }
+        else if (start>current) {
             document.getElementById("availability").innerHTML = `<p><strong>AVAILABLE</strong><br>Until: ${dateToTime(start)}</p>`;
         }
         else {
