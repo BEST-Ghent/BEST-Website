@@ -15,7 +15,7 @@ function handleClientLoad() {
 }
 
 function getCalendar() {
-    var timeMin = new Date().toISOString();
+    const timeMin = new Date().toISOString();
     gapi.client.calendar.events.list({
         'calendarId': calendarId,
         'singleEvents': 'true',
@@ -31,7 +31,7 @@ function setCalendar(feed) {
 }
 
 function loadCalendar(feed) {
-    events = feed.result.items;
+    const events = feed.result.items || [];
     var html = "<ul style='list-style: none; padding: 0;'>";
     if (silent_cutoff) {
         for (var i = 0; i < Math.min(events.length, numberOfEvents); i++) {
