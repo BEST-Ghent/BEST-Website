@@ -123,6 +123,6 @@ function loadMoreEvents() {
     loadCalendar(calendar);
 }
 
-function errorLoading() {
-    // TODO 
+function errorLoading(err) {
+    console.log("Error loading calendar: ", err);
 }
